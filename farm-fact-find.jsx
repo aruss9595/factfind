@@ -1,4 +1,5 @@
-import React, { useMemo, useRef, useState, useEffect } from "react";
+// React hooks from global React object
+const { useMemo, useRef, useState, useEffect } = React;
 
 /*
   Farm Fact Find – Interactive Prototype (Branded)
@@ -231,7 +232,7 @@ const DECLS = [
 ];
 
 // ---------- Main App ---------- //
-export default function App(){
+function App(){
   const [section, setSection] = useState("Start");
   const [logoUrl, setLogoUrl] = useState(null);
   const [notes, setNotes] = useState({});
@@ -1221,3 +1222,7 @@ const hasLivestockActivity = useMemo(()=> header.activities.some(a=>["Beef","Dai
     </div>
   );
 }
+
+// Mount React app to the page
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
